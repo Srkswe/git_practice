@@ -1,0 +1,137 @@
+SQL--   MOD,MOD_TXT,OAT,MNO
+MOD-- Given WorkClass  
+MOD_TXT -- MENu DESCRIPTION
+OAT -- UserHooks Permission
+MNO -- MOP_NUM
+
+
+XML   -- PAGE DECLARATION, SCRIPT CALLING AND FIELD ID DECLARATION
+JS   -- DESIGN AND VALIDATION
+JSP   -- VALIDATION AND FILES CALLING
+INFENG  -- FLT CODE
+PROPS  -- ENABLE,DISBLE
+
+
+JS(JAVASCRIPTS)
+1.printBlock()  -- CREATE A DESIGN (FIELDS)
+2.printFooterBlock()  -- IT CREATE BUTTON AND VALIDATION
+3.fnOnLoad()  -- PAGE LOADING
+4.fnCheckMandatoryFields()  -- MANDATORY FIELDS SETTING 
+5.fnPopulateControlValues()  -- TO CONTAIN THE VALUES IN THE RESPECTIVE FIELDS WHILE PAGE LOADING TIME STABLE WITH THEIR FIELDS
+6.fnOnClick() -- VALIDATION AND NEXT PAGE MOVING
+7.fnValidateData()  -- VALIDATE THE DATA'S
+
+
+Syntax:
+function:
+
+function function_name()
+{
+}
+
+if(condtion)
+{
+}
+
+
+
+document.forms[0].field_id.value  -- to getting the data what ever given front end
+
+var test = document.forms[0].field_id.value;  -- to store values in local variable
+
+
+Design:
+*Class -  It is used to design purpose and  What type of field 
+*Type  - It is used to which type of Input type we are giving  
+
+Class's
+1.textfield   -- Normal text field
+2.textlistboxfont -- Drop Down
+3.textdisplaylabel -- Radio Button
+4.textfieldfont -- Normal Text Field
+5.textlable  --  Lable Name Of The Field
+
+
+Type's
+1.text
+2.radio
+3.button
+4.file
+5.checkbox
+
+
+Seracher:
+fnExecuteScriptForList(inputName,outputName,scrName,title,literalNames,hyperLnks,false)
+
+Script Execution and validation and Populate:
+appFnExecuteScript(inputName,outputName,scrName,false)
+
+MASKING: true/false
+1.Disabled -- Supporting All Fields  
+2.Readonly -- Supporting All Fields
+3.Focus    -- Supporting All Fields (Radio Button Using Arrray Type [],[])
+4.Checked  -- Supporing Radio button Only (Arrray Type [],[])
+5.document.getElementById('field_id').style.display = 'none'/'block';
+6.HideImage("field_id");
+7.ShowImage("field_id");
+
+------------------------validation------------------------------------------------
+On Change: when we are Change the value on fields then this validation will happen 
+On Click : When we are Click on the button then this validation will happen 
+On blur :  when we are Remove the cursor on field then this validation will happen  
+
+--------------------------JSP---------------------------------------------------------
+File Format -- PageName_custom.jsp
+Syntax:
+<script language="javascript">
+Designing
+</script>
+
+<script>
+Validation
+</script>
+
+Validation In Jsp:
+1.pagename_pre_ONLOAD(obj)  -- This Function Comes First After Product Function while Page Loading
+2.pagename_post_ONLOAD(obj)  -- Product Function Comes First After This Function while Page Loading
+
+1.pagename_pre_ONCLICK(obj)  -- This Function Comes First After Product Function while Button Clicking
+2.pagename_post_ONCLICK(obj)  -- Product Function Comes First After This Function while Button Clicking
+
+1.pagename_post_ONCHANGE(obj) -- Based On Product field while Changing The values On The Field
+2.pagename_post_ONBLUR(obj) -- Based On Product field while Enter The Cursor On The Field
+
+
+-----------------------------SCRIPT--------------------------------------------------------
+*BANCS.INPUT.field_id  --- To Get Values From The Front End
+*BANCS.OUTPARAM.variable --- To Get The Output From The Select Query
+*BANCS.OUTPARAM.srvValue --- To Get The Output From The User Hooks
+*BANCS.INPARAM.BINDVARS  --- To Pass The Input To The Querys Using ?SVAR
+*BANCS.INPARAM.variable  --- To Pass The Inputs To The User Hooks
+EX:
+BANCS.INPARAM.Date1 = "10-10-2022"
+BANCS.INPARAM.Date2 = "10-10-2023"
+sv_a = urhk_B2k_DateDiff("")
+
+Call (or) Callscript("scr_name")
+
+GOTO and GOSUB Statements:
+
+Goto lable_name  --- it is Used Jump The Statement To where The Lable it Placed It Used Forward Based
+Gosub lable_name --- it is Used Jump The Statement To where The Lable it Placed It Used Forward Based/Backward Based
+
+System:
+*This is Used To Execute The Unix Commands Inside The Script
+Ex:
+sv_a = "mv "+CUST.DATA.fileName+" "+CUST.DATA.fileName1+" "
+sv_b = system(sv_a)
+
+Exitscript  --- It is Used Exit The Script
+
+
+
+
+
+
+
+
